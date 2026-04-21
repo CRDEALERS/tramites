@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.R DEALERS - Trámites Vehiculares</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-header h1 span {
+            color: #e74c3c;
+        }
+
+        .form-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .form-body {
+            padding: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            transform: scale(1.2);
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 16px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+
+        .info-box i {
+            color: #3498db;
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            font-size: 0.8rem;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 480px) {
+            .form-body {
+                padding: 25px;
+            }
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>C.R <span>DEALERS</span></h1>
+            <h2>📋 Trámites Vehiculares</h2>
+            <p>Asesoría rápida por WhatsApp</p>
+        </div>
+
+        <div class="form-body">
+            <div class="info-box">
+                <i>ℹ️</i> Completa el formulario y te enviaremos un mensaje directo por WhatsApp con la información de costos y procedimientos.
+            </div>
+
+            <form id="tramitesForm">
+                <div class="form-group">
+                    <label>📌 Tipo de trámite</label>
+                    <select id="tramite" required>
+                        <option value="">Selecciona el trámite</option>
+                        <option value="Traspaso">🚗 Traspaso vehicular</option>
+                        <option value="Levantamiento de prenda">🔓 Levantamiento de prenda</option>
+                        <option value="Radicación de cuenta">📄 Radicación de cuenta</option>
+                        <option value="Duplicado de placa">🔢 Duplicado de placa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🏢 Organismo de Tránsito (¿Dónde está matriculado?)</label>
+                    <select id="ciudad" required>
+                        <option value="">Selecciona la ciudad</option>
+                        <option value="Cali">Cali</option>
+                        <option value="Palmira">Palmira</option>
+                        <option value="Yumbo">Yumbo</option>
+                        <option value="Otra ciudad">Otra ciudad</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🔢 Placa del vehículo</label>
+                    <input type="text" id="placa" placeholder="Ej: ABC123" required style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label>📋 ¿Está inscrito en el RUNT?</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="runt" value="Sí" required> ✅ Sí
+                        </label>
+                        <label>
+                            <input type="radio" name="runt" value="No"> ❌ No
+                        </label>
+                        <label>
+                            <input type="radio" name="runt" value="No sé"> 🤔 No sé
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📞 Tu número de WhatsApp</label>
+                    <input type="tel" id="whatsapp" placeholder="Ej: 3001234567" required>
+                </div>
+
+                <button type="button" id="whatsappBtn" class="btn-whatsapp">
+                    💬 Consultar por WhatsApp
+                </button>
+            </form>
+
+            <div class="info-box" style="margin-top: 20px; background: #f0f0f0;">
+                <i>🔍</i> La placa es necesaria para revisar multas en el SIMIT y verificar el estado del vehículo.
+            </div>
+        </div>
+        <footer>
+            C.R DEALERS - Asesoría en trámites vehiculares
+        </footer>
+    </div>
+
+    <script>
+        // NÚMERO DE WHATSAPP DE C.R DEALERS
+        const NUMERO_WHATSAPP = "573113102614"; // +57 311 3102614
+
+        document.getElementById('whatsappBtn').addEventListener('click', function() {
+            // Obtener valores
+            const tramite = document.getElementById('tramite').value;
+            const ciudad = document.getElementById('ciudad').value;
+            const placa = document.getElementById('placa').value;
+            const runtElement = document.querySelector('input[name="runt"]:checked');
+            const runt = runtElement ? runtElement.value : '';
+            const whatsapp = document.getElementById('whatsapp').value;
+
+            // Validar campos
+            if(!tramite) {
+                alert('❌ Por favor selecciona el tipo de trámite');
+                return;
+            }
+            if(!ciudad) {
+                alert('❌ Por favor selecciona el organismo de tránsito');
+                return;
+            }
+            if(!placa) {
+                alert('❌ Por favor ingresa la placa del vehículo');
+                return;
+            }
+            if(!runt) {
+                alert('❌ Por favor indica si está inscrito en el RUNT');
+                return;
+            }
+            if(!whatsapp) {
+                alert('❌ Por favor ingresa tu número de WhatsApp');
+                return;
+            }
+
+            // Validar formato de placa (básico)
+            if(placa.length < 5) {
+                alert('❌ Por favor ingresa una placa válida (mínimo 5 caracteres)');
+                return;
+            }
+
+            // Crear mensaje para WhatsApp
+            const mensaje = `Hola C.R DEALERS, necesito ayuda con un trámite de *${tramite}*. Mi placa es *${placa.toUpperCase()}* y el tránsito es de *${ciudad}*. 
+
+📋 Información adicional:
+• RUNT: ${runt}
+• ¿Qué costo tiene este trámite?
+
+Gracias, quedo atento a su respuesta.`;
+
+            // Codificar mensaje para URL
+            const mensajeCodificado = encodeURIComponent(mensaje);
+            
+            // Crear enlace de WhatsApp con el número fijo de la empresa
+            const whatsappLink = `https://wa.me/${NUMERO_WHATSAPP}?text=${mensajeCodificado}`;
+            
+            // Abrir WhatsApp en nueva pestaña
+            window.open(whatsappLink, '_blank');
+        });
+
+        // Convertir placa a mayúsculas automáticamente
+        document.getElementById('placa').addEventListener('input', function() {
+            this.value = this.value.toUpperCase();
+        });
+    </script>
+</body>
+</html>
